@@ -3,7 +3,7 @@
 Ambiente DevOps completo rodando localmente em um notebook i5 10ª geração com 16 GB RAM.  
 Sem servidor dedicado. Sem custo de cloud. 100% prático.
 
-![Ambiente completo](images/01_docker_ps_ambiente_completo.png)
+![Ambiente completo](01_docker_ps_ambiente_completo.png)
 
 ---
 
@@ -29,7 +29,7 @@ Sem servidor dedicado. Sem custo de cloud. 100% prático.
 
 O MiniStack emula 35+ serviços AWS localmente na porta 4566, sem custo e sem conta AWS.
 
-![StackPort Console AWS](images/02_stackport_console_aws.png)
+![StackPort Console AWS](02_stackport_console_aws.png)
 
 Serviços utilizados neste lab:
 
@@ -48,23 +48,23 @@ Serviços utilizados neste lab:
 
 ### Zabbix
 
-![Zabbix Monitoramento](images/06_zabbix_monitoramento.png)
+![Zabbix Monitoramento](06_zabbix_monitoramento.png)
 
 ### Grafana
 
-![Grafana Dashboard](images/05_grafana_dashboard.png)
+![Grafana Dashboard](05_grafana_dashboard.png)
 
 ---
 
 ## 🦊 GitLab CE
 
-![GitLab Dashboard](images/04_gitlab_dashboard.png)
+![GitLab Dashboard](04_gitlab_dashboard.png)
 
 ---
 
 ## 🪣 Object Store — MinIO
 
-![MinIO Bucket S3](images/03_minio_bucket_s3.png)
+![MinIO Bucket S3](03_minio_bucket_s3.png)
 
 ---
 
@@ -123,7 +123,7 @@ docker run -d --name minio-console \
 
 ## 🔬 Lab 5 — Deploy do Task Manager no ECS
 
-![ECR Task Manager Images](images/07_ecr_task_manager_images.png)
+![ECR Task Manager Images](07_ecr_task_manager_images.png)
 
 ```bash
 # Criar repositório ECR
@@ -176,13 +176,13 @@ aws --endpoint-url=http://localhost:4566 ecs create-service \
 
 ## 💡 S3 Buckets criados
 
-![S3 Buckets](images/09_s3_buckets.png)
+![S3 Buckets](09_s3_buckets.png)
 
 ---
 
 ## 📊 Consumo de recursos
 
-![Docker Stats](images/10_docker_stats_recursos.png)
+![Docker Stats](10_docker_stats_recursos.png)
 
 | Container | CPU | RAM |
 |---|---|---|
