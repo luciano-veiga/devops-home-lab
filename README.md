@@ -1,5 +1,9 @@
 # 🚀 DevOps Home Lab
 
+[![CI](https://github.com/luciano-veiga/devops-home-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/luciano-veiga/devops-home-lab/actions/workflows/ci.yml)
+[![Docker Compose](https://img.shields.io/badge/Docker%20Compose-v2-blue)](https://docs.docker.com/compose/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Ambiente DevOps completo rodando localmente em um notebook i5 10ª geração com 16 GB RAM.  
 Sem servidor dedicado. Sem custo de cloud. 100% prático.
 
@@ -71,25 +75,26 @@ Serviços utilizados neste lab:
 ## 🐳 Pré-requisitos
 
 - Docker Engine 24+
+- Docker Compose v2+
 - AWS CLI
 - 8 GB RAM disponível (16 GB recomendado)
 - Linux / WSL2
 
 ---
 
-## ▶️ Como subir o ambiente
+## ▶️ Como subir o ambiente (Docker Compose)
 
-### 1. MiniStack (AWS simulada)
-
+### Opção 1: Stack leve (MiniStack + MinIO + Grafana + Prometheus) — ~2 GB RAM
 ```bash
-docker run -d --name ministack \
-  -p 4566:4566 \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  ministackorg/ministack
+docker compose up -d ministack minio grafana prometheus
 ```
 
-### 2. Configurar credenciais AWS (fake)
+### Opção 2: Stack completa (todos os serviços) — ~8 GB RAM
+```bash
+docker compose up -d
+```
 
+### 3. Configurar credenciais AWS (fake)
 ```bash
 aws configure
 # AWS Access Key ID: test
@@ -98,26 +103,30 @@ aws configure
 # Output format: json
 ```
 
-### 3. Console visual AWS (StackPort)
+### 4. Acessar os serviços
 
-```bash
-docker run -d --name stackport -p 8080:8080 \
-  -e AWS_ENDPOINT_URL=http://host.docker.internal:4566 \
-  -e AWS_ACCESS_KEY_ID=test \
-  -e AWS_SECRET_ACCESS_KEY=test \
-  -e AWS_DEFAULT_REGION=us-east-1 \
-  davireis/stackport
-```
+| Serviço | URL | Credenciais |
+|---|---|---|
+| GitLab | http://localhost:8929 | root / (definido no setup) |
+| Grafana | http://localhost:3000 | admin / admin |
+| Zabbix | http://localhost:8090 | Admin / zabbix |
+| MinIO Console | http://localhost:9001 | test / testtest |
+| StackPort (AWS UI) | http://localhost:8080 | — |
+| MiniStack (AWS API) | http://localhost:4566 | — |
 
-### 4. MinIO (Object Store)
+---
 
-```bash
-docker run -d --name minio-console \
-  -p 9001:9001 \
-  -e MINIO_ROOT_USER=test \
-  -e MINIO_ROOT_PASSWORD=testtest \
-  minio/minio server /data --console-address ":9001"
-```
+## ✅ CI Pipeline
+
+Todo push/PR roda validação automática no GitHub Actions:
+- **Syntax check** — `docker compose config`, Hadolint, ShellCheck
+- **Smoke test** — Sobe stack leve e testa health endpoints:
+  - MiniStack: `http://localhost:4566/_localstack/health`
+  - MinIO: `http://localhost:9001/minio/health/live`
+  - Grafana: `http://localhost:3000/api/health`
+  - Prometheus: `http://localhost:9090/-/healthy`
+
+[Ver runs recentes](https://github.com/luciano-veiga/devops-home-lab/actions)
 
 ---
 
